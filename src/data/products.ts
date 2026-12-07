@@ -1,14 +1,15 @@
+export const MINIMUM_ORDER = '½ kodi (10 pcs)';
+export const MIXED_COLORS = 'Boleh campur warna';
+
 export interface ProductItem {
   id: string;
   name: string;
   category: 'manset' | 'inner-gamis' | 'legging';
-  materials: string[];
-  description: string;
-  moq: string;
-  colorsCount: number;
-  suitableFor: string;
-  specs: string[];
-  image: string;
+  materials?: string[];
+  description?: string;
+  colorsCount?: number;
+  suitableFor?: string;
+  specs?: string[];
 }
 
 export const PRODUCTS: ProductItem[] = [
@@ -16,12 +17,10 @@ export const PRODUCTS: ProductItem[] = [
     id: 'manset-baju-panjang',
     name: 'Manset Baju Badan (Lengan Panjang)',
     category: 'manset',
-    materials: ['Rayon Super', 'Spandex', 'PE Soft'],
+    materials: ['Rayon Super', 'PE Soft', 'Spandex'],
     description: 'Manset atasan pas badan dengan lingkar leher rapi. Bahan elastis, nyaman untuk pakaian dalam harian dan tidak gerah.',
-    moq: '1 Lusin (12 pcs)',
     colorsCount: 30,
     suitableFor: 'Daleman blazer, tunik, kaftan, dan kemeja',
-    image: '/images/products/manset-baju.jpg',
     specs: [
       'Pilihan ukuran: All Size & Jumbo (XXL)',
       'Jahitan rantai pada pundak dan obras benang 4',
@@ -34,10 +33,8 @@ export const PRODUCTS: ProductItem[] = [
     category: 'inner-gamis',
     materials: ['Rayon Super', 'Spandex'],
     description: 'Dalaman gamis model kutung dengan potongan lurus A-line. Bahan jatuh, adem, dan menyerap keringat dengan baik.',
-    moq: '1 Kodi (20 pcs)',
     colorsCount: 24,
     suitableFor: 'Daleman abaya, outer panjang, cardigan, dan brukat',
-    image: '/images/products/inner-gamis.jpg',
     specs: [
       'Panjang standar 130 - 135 cm',
       'Lingkar dada melar nyaman 95 - 115 cm',
@@ -50,10 +47,8 @@ export const PRODUCTS: ProductItem[] = [
     category: 'inner-gamis',
     materials: ['Rayon Super', 'Spandex'],
     description: 'Gamis dalaman lengan panjang serbaguna. Dapat digunakan sebagai basic dress atau daleman busana muslim transparan.',
-    moq: '1 Kodi (20 pcs)',
     colorsCount: 20,
     suitableFor: 'Basic dress harian, daleman outer brokat, seragam komunitas',
-    image: '/images/products/inner-gamis.jpg',
     specs: [
       'Pergelangan tangan nyaman untuk wudhu',
       'Bahan lembut di kulit dan tidak menimbulkan gatal',
@@ -61,31 +56,13 @@ export const PRODUCTS: ProductItem[] = [
     ]
   },
   {
-    id: 'legging-wudhu',
-    name: 'Legging Wudhu Muslimah',
-    category: 'legging',
-    materials: ['Spandex', 'Rayon Super'],
-    description: 'Celana legging dengan bukaan di telapak kaki untuk kemudahan saat berwudhu tanpa perlu membuka celana.',
-    moq: '1 Lusin (12 pcs)',
-    colorsCount: 16,
-    suitableFor: 'Perjalanan umroh/haji, daleman rok panjang dan gamis',
-    image: '/images/products/legging-lipat.jpg',
-    specs: [
-      'Lubang telapak kaki elastis dan tidak mudah koyak',
-      'Karet pinggang elastis tebal dan nyaman',
-      'Tersedia ukuran Standar dan Jumbo'
-    ]
-  },
-  {
     id: 'legging-basic',
     name: 'Legging Panjang Basic',
     category: 'legging',
-    materials: ['Spandex', 'PE Soft'],
-    description: 'Celana legging panjang elastis sampai mata kaki. Pilihan bahan PE untuk harga ekonomis atau Spandex untuk kelenturan maksimal.',
-    moq: '1 Kodi (20 pcs)',
+    materials: ['PE Soft', 'Spandex'],
+    description: 'Celana legging panjang elastis sampai mata kaki. Tersedia dalam PE Soft dan Spandex. Varian Spandex lebih lentur dan harganya lebih rendah.',
     colorsCount: 24,
     suitableFor: 'Daleman celana longgar, rok, dan pakaian santai rumah',
-    image: '/images/products/legging-lipat.jpg',
     specs: [
       'Elastisitas tinggi dan nyaman untuk aktivitas harian',
       'Tidak mudah pudar setelah dicuci berulang',
@@ -93,36 +70,9 @@ export const PRODUCTS: ProductItem[] = [
     ]
   },
   {
-    id: 'manset-leher-turtleneck',
-    name: 'Manset Leher / Turtleneck',
+    id: 'manset-balero',
+    name: 'Manset Balero',
     category: 'manset',
-    materials: ['Spandex', 'Rayon Super'],
-    description: 'Dalaman penutup leher dan dada atas untuk melengkapi pemakaian jilbab pashmina atau busana kerah terbuka.',
-    moq: '1 Lusin (12 pcs)',
-    colorsCount: 24,
-    suitableFor: 'Pelengkap pashmina, kemeja kerah terbuka, seragam kerja',
-    image: '/images/products/manset-baju.jpg',
-    specs: [
-      'Kerah elastis tegak, tidak mudah kendur',
-      'Menutup area dada atas dan punggung',
-      'Kain ringan dan mudah kering'
-    ]
-  },
-  {
-    id: 'manset-tangan-handsock',
-    name: 'Manset Tangan / Handsock',
-    category: 'manset',
-    materials: ['Spandex', 'PE Soft'],
-    description: 'Sambungan lengan dari pergelangan hingga atas siku. Pilihan model cincin jempol atau model manset lurus.',
-    moq: '2 Lusin (24 pasang)',
-    colorsCount: 20,
-    suitableFor: 'Pelengkap pakaian lengan pendek/tiga perempat, berkendara',
-    image: '/images/products/manset-baju.jpg',
-    specs: [
-      'Karet penahan di bagian atas tidak mudah merosot',
-      'Jahitan lubang jempol rapi',
-      'Kemasan plastik rapi per pasang'
-    ]
   }
 ];
 
@@ -132,39 +82,62 @@ export const MATERIAL_SPECS = [
     subtitle: 'Dingin, Lembut, & Jatuh',
     description: 'Serat selulosa dengan sirkulasi udara optimal dan daya serap keringat tinggi. Paling nyaman untuk pakaian dalam harian di iklim tropis.',
     idealFor: 'Inner gamis premium dan manset yang mengutamakan rasa sejuk.',
-    characteristics: ['Sangat sejuk di kulit', 'Drape (jatuh) kain anggun', 'Menyerap keringat secara alami']
+    characteristics: ['Sangat sejuk di kulit', 'Drape (jatuh) kain anggun', 'Menyerap keringat secara alami'],
+    comparison: {
+      feel: 'Paling dingin dan menyerap keringat',
+      stretch: 'Elastis alami (sedang)',
+      drape: 'Sangat jatuh dan mengalir',
+      colorfastness: 'Baik',
+      price: 'Termahal',
+    },
+  },
+  {
+    name: 'PE Soft (Polyester)',
+    subtitle: 'Lembut & Tahan Lama',
+    description: 'Bahan serat polyester yang diproses agar lembut di kulit. Warnanya tahan cuci dan kainnya cepat kering.',
+    idealFor: 'Seller yang menyasar segmen pasar massal atau toko grosir daerah.',
+    characteristics: ['Warna kain tidak mudah luntur', 'Kuat dan cepat kering saat dijemur'],
+    comparison: {
+      feel: 'Ringan dan halus',
+      stretch: 'Elastis sedang',
+      drape: 'Jatuh sedang',
+      colorfastness: 'Tahan cuci',
+      price: 'Menengah',
+    },
   },
   {
     name: 'Spandex Premium',
     subtitle: 'Elastis 4 Arah & Pas di Badan',
     description: 'Bahan dengan elastisitas tinggi yang mengikuti lekuk tubuh tanpa terasa menekan. Tahan lama dan kembali ke bentuk semula setelah dicuci.',
-    idealFor: 'Manset baju, legging wudhu, dan pakaian dalam yang membutuhkan fleksibilitas ukuran.',
-    characteristics: ['Elastis 4 arah', 'Tidak mudah kusut', 'Awet dan tidak cepat melar']
-  },
-  {
-    name: 'PE Soft (Polyester)',
-    subtitle: 'Ekonomis & Tahan Lama',
-    description: 'Bahan serat polyester yang diproses agar lembut di kulit. Memiliki ketahanan warna sangat baik dan harga modal paling terjangkau untuk penjualan partai besar.',
-    idealFor: 'Seller yang menyasar segmen pasar massal atau toko grosir daerah.',
-    characteristics: ['Harga modal paling terjangkau', 'Warna kain tidak mudah luntur', 'Kuat dan cepat kering saat dijemur']
+    idealFor: 'Manset baju, legging panjang, dan pakaian dalam yang membutuhkan fleksibilitas ukuran.',
+    characteristics: ['Elastis 4 arah', 'Tidak mudah kusut', 'Awet dan tidak cepat melar'],
+    comparison: {
+      feel: 'Halus dan lentur',
+      stretch: 'Sangat elastis (4 arah)',
+      drape: 'Pas badan',
+      colorfastness: 'Baik',
+      price: 'Termurah',
+    },
   }
 ];
 
 export const WHOLESALE_TIERS = [
   {
     name: 'Skala Uji Coba (Tester)',
-    moq: '1 Lusin (12 pcs)',
+    contactLabel: 'Tanya pesanan tester',
+    quantity: MINIMUM_ORDER,
     target: 'Untuk seller atau toko baru yang ingin memeriksa fisik bahan dan kualitas jahitan.',
     perks: [
-      'Bisa campur warna dalam 1 model',
+      MIXED_COLORS,
       'Tersedia foto produk tanpa watermark untuk katalog',
       'Pengiriman via ekspedisi reguler atau kargo'
     ],
-    waMessage: 'Halo Admin ACD Collection, saya ingin mencoba order paket tester 1 lusin untuk cek bahan dan jahitan.'
+    waMessage: `Halo Admin ACD Collection, saya ingin memesan paket tester ${MINIMUM_ORDER} dengan campur warna. Mohon info pilihan warnanya.`
   },
   {
     name: 'Skala Toko / Olshop',
-    moq: '1 - 5 Kodi (20 - 100 pcs)',
+    contactLabel: 'Tanya pesanan toko',
+    quantity: '1–5 kodi (20–100 pcs)',
     target: 'Untuk pemilik toko busana muslim, butik, dan olshop yang membutuhkan pasokan rutin.',
     perks: [
       'Harga grosir bertingkat (potongan per pcs)',
@@ -175,7 +148,8 @@ export const WHOLESALE_TIERS = [
   },
   {
     name: 'Partai Besar / Bal Kargo',
-    moq: '1 Bal (100 - 500+ pcs)',
+    contactLabel: 'Tanya pesanan partai besar',
+    quantity: '1 bal (100–500+ pcs)',
     target: 'Untuk agen, distributor daerah, dan pedagang pasar grosir.',
     perks: [
       'Harga tangan pertama langsung dari konveksi',
@@ -188,16 +162,16 @@ export const WHOLESALE_TIERS = [
 
 export const FAQS = [
   {
-    q: 'Apakah bisa memesan dalam jumlah kecil (satuan)?',
-    a: 'ACD Collection melayani sistem grosir B2B untuk pedagang, toko, dan reseller. Pembelian minimal adalah 1 lusin (12 pcs) atau 1 kodi (20 pcs). Untuk permulaan, Anda dapat mengambil 1 lusin untuk uji kualitas bahan.'
+    q: 'Berapa minimum pemesanan grosir?',
+    a: `Minimum pemesanan grosir adalah ${MINIMUM_ORDER}. Anda boleh mencampur warna dalam pesanan tersebut.`
   },
   {
     q: 'Di mana lokasi fisik toko ACD Collection?',
     a: 'Toko fisik dan gudang kami berlokasi di Thamrin City dan Pasar Tanah Abang, Jakarta Pusat. Anda dapat berkunjung langsung untuk melihat bahan atau melakukan transaksi tatap muka.'
   },
   {
-    q: 'Apakah warna dalam satu kodi bisa dicampur?',
-    a: 'Bisa. Kami menyediakan serian warna dasar (hitam, putih, mocca, navy) serta serian warna pastel. Komposisi warna dapat disesuaikan dengan permintaan toko Anda.'
+    q: 'Apakah pesanan boleh campur warna?',
+    a: `Boleh, termasuk untuk pesanan minimum ${MINIMUM_ORDER}. Pilih kombinasi warna dari stok yang tersedia, termasuk warna dasar dan pastel.`
   },
   {
     q: 'Bagaimana prosedur pengiriman untuk luar kota / luar pulau?',

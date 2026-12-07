@@ -1,160 +1,127 @@
-'use client';
+import { Check, ChevronDown } from 'lucide-react';
+import { MINIMUM_ORDER, MIXED_COLORS, PRODUCTS, type ProductItem } from '@/data/products';
 
-import React, { useState } from 'react';
-import Image from 'next/image';
-import { PRODUCTS, ProductItem } from '@/data/products';
-import { ArrowUpRight } from 'lucide-react';
+const groups = [
+  { id: 'manset', name: 'Manset', image: '/images/products/manset-baju', alt: 'Manset baju badan lengan panjang' },
+  { id: 'inner-gamis', name: 'Inner gamis', image: '/images/products/inner-gamis', alt: 'Contoh produk kategori inner gamis' },
+  { id: 'legging', name: 'Legging', image: '/images/products/legging-lipat', alt: 'Contoh produk kategori legging' },
+] as const satisfies ReadonlyArray<{ id: ProductItem['category']; name: string; image: string; alt: string }>;
 
-export const ProductCatalog: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<'all' | 'manset' | 'inner-gamis' | 'legging'>('all');
-
-  const filtered = PRODUCTS.filter((item) => {
-    return activeCategory === 'all' || item.category === activeCategory;
-  });
-
-  const getWaLink = (item: ProductItem) => {
-    const text = `Halo Admin ACD Collection, saya mau tanya harga grosir untuk produk: ${item.name} (${item.materials.join(', ')}).`;
-    return `https://wa.me/6281234567890?text=${encodeURIComponent(text)}`;
-  };
+function ProductRow({ item }: { item: ProductItem }) {
+  const materials = item.materials?.join(', ');
+  const text = 'Halo Admin ACD Collection, saya mau tanya harga grosir untuk produk: ' +
+    (materials ? `${item.name} (${materials})` : item.name) + '.';
+  const href = 'https://wa.me/6281234567890?text=' + encodeURIComponent(text);
 
   return (
-    <section id="katalog" className="py-16 bg-neutral-50 border-b border-neutral-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        
-        {/* Section title */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
-              Katalog Produk Grosir
-            </h2>
-            <p className="mt-2 text-sm text-neutral-600">
-              Pilihan inner muslim untuk kebutuhan stok toko dan reseller.
-            </p>
+    <article className="catalog-item">
+      <div className="flex items-start justify-between gap-x-4 gap-y-1 max-sm:flex-wrap">
+        <div>
+          <h4 className="text-base font-extrabold leading-snug">{item.name}</h4>
+          <p className="mt-1 text-sm text-[var(--muted)]">{materials ?? 'Tanyakan pilihan bahan, ukuran, dan warna.'}</p>
+        </div>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={'Tanya harga ' + item.name + ' via WhatsApp'}
+          className="text-action shrink-0"
+        >
+          Tanya harga
+        </a>
+      </div>
+      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[var(--muted)]">
+        <p><strong className="text-[var(--ink)]">Min.</strong> {MINIMUM_ORDER}</p>
+        {item.colorsCount !== undefined && <p>{item.colorsCount}+ pilihan warna</p>}
+      </div>
+      {(item.description || Boolean(item.specs?.length)) && (
+        <details className="mt-1 text-sm">
+          <summary className="disclosure w-fit gap-2 text-[var(--blue)]">
+            Detail produk
+            <ChevronDown aria-hidden="true" size={16} strokeWidth={1.75} />
+          </summary>
+          <div className="space-y-2 pb-3 text-[var(--muted)]">
+            {item.description && <p>{item.description}</p>}
+            {item.specs && item.specs.length > 0 && (
+              <ul className="list-disc space-y-1 ps-5">
+                {item.specs.map((specification) => <li key={specification}>{specification}</li>)}
+              </ul>
+            )}
           </div>
+        </details>
+      )}
+    </article>
+  );
+}
 
-          {/* Clean minimal tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
-            {[
-              { id: 'all', label: 'Semua Produk' },
-              { id: 'manset', label: 'Manset' },
-              { id: 'inner-gamis', label: 'Inner Gamis' },
-              { id: 'legging', label: 'Legging' },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveCategory(tab.id as any)}
-                className={`px-3.5 py-1.5 text-xs font-semibold rounded transition-colors whitespace-nowrap ${
-                  activeCategory === tab.id
-                    ? 'bg-neutral-900 text-white shadow-sm'
-                    : 'bg-white text-neutral-600 hover:text-neutral-900 border border-neutral-200'
-                }`}
-              >
-                {tab.label}
-              </button>
+export function ProductCatalog() {
+  return (
+    <section id="katalog" aria-labelledby="catalog-title" className="catalog section-space">
+      <div className="site-shell">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-5">
+          <div>
+            <h2 id="catalog-title" className="section-heading">Katalog grosir</h2>
+            <p className="section-intro">Minimum pesanan {MINIMUM_ORDER}. {MIXED_COLORS}.</p>
+          </div>
+          <fieldset className="catalog-filter">
+            <legend className="sr-only">Saring produk berdasarkan kategori</legend>
+            {[{ id: 'all', name: 'Semua' }, ...groups].map(({ id, name }) => (
+              <label key={id}>
+                <input type="radio" name="katalog-kategori" value={id} defaultChecked={id === 'all'} className="sr-only" />
+                <span>
+                  <Check aria-hidden="true" size={14} strokeWidth={1.75} />
+                  {name}
+                </span>
+              </label>
             ))}
-          </div>
+          </fieldset>
         </div>
 
-        {/* Product grid with real studio photos */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((item) => (
-            <div
-              key={item.id}
-              className="bg-white rounded-xl border border-neutral-200 overflow-hidden flex flex-col justify-between hover:border-neutral-400 hover:shadow-md transition-all duration-200"
-            >
+        {groups.map(({ id, name, image, alt }) => {
+          const items = PRODUCTS.filter((item) => item.category === id);
+          if (!items.length) return null;
+
+          return (
+            <section key={id} data-category={id} className="catalog-group" aria-labelledby={'kelompok-' + id}>
               <div>
-                {/* Product Photo with explicit sizes and high quality (no blur/pixelation) */}
-                <div className="relative h-64 sm:h-72 w-full bg-neutral-100 border-b border-neutral-100 overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.name}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
-                    quality={95}
-                    className="object-cover hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-sm text-[10px] font-bold uppercase tracking-wider text-neutral-800 px-2.5 py-1 rounded shadow-sm border border-neutral-200/60">
-                    {item.category === 'inner-gamis' ? 'Inner Gamis' : item.category === 'legging' ? 'Legging' : 'Manset'}
-                  </div>
+                <div className="mb-2 flex items-center gap-2.5">
+                  <span aria-hidden="true" className="h-2 w-4 bg-[var(--gold)]" />
+                  <h3 id={'kelompok-' + id} className="group-heading">{name}</h3>
                 </div>
-
-                <div className="p-5">
-                  {/* Category & Materials */}
-                  <div className="flex items-center justify-between gap-2 text-xs text-neutral-500 mb-2">
-                    <span className="text-[11px] font-medium text-neutral-600">Min. {item.moq}</span>
-                    <span className="text-emerald-700 font-semibold text-[11px]">{item.colorsCount}+ Seri Warna</span>
-                  </div>
-
-                  {/* Name */}
-                  <h3 className="text-base font-bold text-neutral-900 mb-2">
-                    {item.name}
-                  </h3>
-
-                  {/* Material tags */}
-                  <div className="flex flex-wrap gap-1.5 mb-3">
-                    {item.materials.map((m) => (
-                      <span
-                        key={m}
-                        className="text-[11px] font-medium bg-neutral-100 text-neutral-700 px-2 py-0.5 rounded border border-neutral-200"
-                      >
-                        {m}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Description */}
-                  <p className="text-xs text-neutral-600 leading-relaxed mb-4">
-                    {item.description}
-                  </p>
-
-                  {/* Specifications */}
-                  <ul className="text-xs text-neutral-500 space-y-1 border-t border-neutral-100 pt-3">
-                    {item.specs.map((sp, idx) => (
-                      <li key={idx} className="flex items-start gap-1.5">
-                        <span className="text-neutral-400">•</span>
-                        <span>{sp}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <img
+                  src={image + '-640.webp'}
+                  srcSet={image + '-384.webp 384w, ' + image + '-640.webp 640w, ' + image + '-1024.webp 1024w'}
+                  sizes="(min-width: 1408px) 375px, (min-width: 768px) 28vw, calc(100vw - 2rem)"
+                  width={1024}
+                  height={1024}
+                  loading="lazy"
+                  decoding="async"
+                  alt={alt}
+                  className="aspect-[16/10] w-full bg-[var(--tint)] object-cover md:aspect-[5/4]"
+                />
               </div>
-
-              {/* Action */}
-              <div className="p-5 pt-0">
-                <div className="pt-3 border-t border-neutral-100 flex items-center justify-between text-xs">
-                  <span className="text-neutral-500 text-[11px]">Grosir Langsung Pabrik</span>
-                  
-                  <a
-                    href={getWaLink(item)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-neutral-900 hover:text-emerald-700 transition-colors"
-                  >
-                    <span>Tanya Harga</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
+              <div className="md:pt-5">
+                {items.map((item) => <ProductRow key={item.id} item={item} />)}
               </div>
-            </div>
-          ))}
-        </div>
+            </section>
+          );
+        })}
 
-        {/* Note on White Label */}
-        <div className="mt-8 p-4 bg-white rounded-lg border border-neutral-200 text-xs text-neutral-600 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <aside className="mt-3 flex flex-wrap items-center justify-between gap-x-8 gap-y-1 bg-[var(--tint)] px-4 py-3 sm:px-6">
           <div>
-            <strong className="text-neutral-900">Permintaan Khusus Brand Sendiri (White-Label):</strong> Semua produk dapat dikirim polos tanpa hangtag kami untuk toko yang ingin memasang merk sendiri.
+            <h3 className="text-base font-extrabold">Pakai label toko sendiri?</h3>
+            <p className="mt-1 text-sm text-[var(--muted)]">Semua produk bisa dikirim polos tanpa hangtag ACD.</p>
           </div>
           <a
             href="https://wa.me/6281234567890?text=Halo%20Admin%20ACD%20Collection,%20saya%20mau%20konsultasi%20pemesanan%20polos%20(white-label)."
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-semibold text-neutral-900 underline whitespace-nowrap"
+            className="text-action"
           >
-            Konsultasi via WA
+            Tanya pesanan polos
           </a>
-        </div>
-
+        </aside>
       </div>
     </section>
   );
-};
+}

@@ -1,17 +1,33 @@
 import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+import { MINIMUM_ORDER } from '@/data/products';
 import './globals.css';
+
+const body = localFont({
+  src: './fonts/manrope-variable.woff2',
+  variable: '--font-body',
+  weight: '400 800',
+  display: 'swap',
+});
+
+const display = localFont({
+  src: './fonts/barlow-semi-condensed-700.woff2',
+  variable: '--font-display',
+  weight: '700',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://acdcollection.com'),
   title: 'ACD Collection - Supplier Grosir Inner Muslim Wanita Tangan Pertama | Thamrin City & Tanah Abang',
-  description: 'Supplier tangan pertama spesialis inner muslim wanita untuk toko & reseller: Manset Baju, Inner Gamis, Legging Wudhu. Bahan Spandex Premium, Rayon Super, PE Soft. Grosir lusinan, kodi, & bal kargo murah se-Indonesia.',
+  description: `Grosir manset, inner gamis, dan legging berbahan Rayon Super, PE Soft, dan Spandex. Minimum ${MINIMUM_ORDER}, boleh campur warna. Kirim ke seluruh Indonesia.`,
   keywords: [
     'supplier inner muslim',
     'grosir manset tanah abang',
     'supplier manset thamrin city',
     'grosir inner gamis rayon',
     'produsen manset tangan pertama',
-    'supplier legging wudhu',
+    'supplier legging panjang',
     'vendor baju muslim kodi',
     'ACD Collection',
     'Dona Collection tanah abang'
@@ -41,7 +57,7 @@ export const metadata: Metadata = {
     images: ['/images/acd-logo.png'],
   },
   icons: {
-    icon: '/images/acd-logo.png',
+    icon: { url: '/images/acd-icon.png', sizes: '96x96', type: 'image/png' },
     apple: '/images/acd-logo.png',
   },
 };
@@ -93,8 +109,8 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="id" className="scroll-smooth">
-      <body className="antialiased min-h-screen flex flex-col bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white">
+    <html lang="id" className={`${body.variable} ${display.variable}`}>
+      <body className="min-h-screen flex flex-col antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

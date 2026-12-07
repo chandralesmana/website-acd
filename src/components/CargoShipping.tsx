@@ -1,92 +1,55 @@
-'use client';
+import { MapPin } from 'lucide-react';
 
-import React from 'react';
-import { MapPin, Truck, Package, Clock } from 'lucide-react';
+const carriers = [
+  ['Indah Logistik Cargo', 'Kargo darat dan laut ke seluruh provinsi.'],
+  ['Dakota Cargo', 'Pengiriman ke Jawa, Bali, dan Sumatera.'],
+  ['JNE Trucking (JTR)', 'Kargo darat dengan pelacakan resi online.'],
+  ['Baraka Sarana Tama', 'Pengiriman tekstil ke Sumatera dan Jawa.'],
+  ['Sentral Cargo', 'Pilihan pengiriman melalui udara dan darat.'],
+];
 
-export const CargoShipping: React.FC = () => {
-  const cargos = [
-    { name: 'Indah Logistik Cargo', note: 'Kargo darat & laut ke seluruh provinsi dengan tarif kiloan bersahabat.' },
-    { name: 'Dakota Cargo', note: 'Pilihan hemat untuk pengiriman Pulau Jawa, Bali, dan Sumatera.' },
-    { name: 'JNE Trucking (JTR)', note: 'Kargo darat dengan pelacakan resi online yang mudah dipantau.' },
-    { name: 'Baraka Sarana Tama', note: 'Spesialis kargo Sumatera dan Jawa dengan penanganan muatan tekstil.' },
-    { name: 'Sentral Cargo', note: 'Kargo udara dan darat untuk kebutuhan pengiriman lebih cepat.' }
-  ];
-
+export function CargoShipping() {
   return (
-    <section id="pengiriman" className="py-16 bg-white border-b border-neutral-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          
-          {/* Left: Toko fisik */}
-          <div className="lg:col-span-5 space-y-6">
-            <div>
-              <h2 className="text-2xl font-bold text-neutral-900 tracking-tight">
-                Lokasi Toko Fisik & Gudang
-              </h2>
-              <p className="mt-2 text-sm text-neutral-600">
-                Pusat transaksi grosir dan pengambilan barang langsung di pusat tekstil Jakarta Pusat.
-              </p>
+    <section id="pengiriman" aria-labelledby="shipping-title" className="section-space border-y border-[var(--line)]">
+      <div className="site-shell grid gap-8 md:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] lg:gap-16">
+        <div>
+          <h2 id="shipping-title" className="section-heading">Pengiriman &amp; ambil di toko</h2>
+          <p className="section-intro">
+            Ambil pesanan langsung di Jakarta Pusat atau gunakan kargo untuk kiriman koli dan bal ke luar kota.
+          </p>
+          <div className="on-blue mt-6 p-5 sm:p-7">
+            <div className="mb-4 flex items-center gap-2">
+              <MapPin aria-hidden="true" size={20} strokeWidth={1.75} className="shrink-0 text-[var(--gold)]" />
+              <h3 className="group-heading">Thamrin City &amp; Pasar Tanah Abang</h3>
             </div>
-
-            <div className="bg-neutral-50 rounded-lg p-5 border border-neutral-200 space-y-4 text-xs text-neutral-700">
-              <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-neutral-900 mt-0.5 flex-shrink-0" />
-                <div>
-                  <strong className="block text-neutral-900 text-sm">Thamrin City & Pasar Tanah Abang</strong>
-                  <span className="text-neutral-600">Kecamatan Tanah Abang, Kota Jakarta Pusat, DKI Jakarta</span>
-                </div>
+            <dl className="space-y-3 border-t border-[var(--on-blue-line)] pt-4 text-sm">
+              <div>
+                <dt className="font-extrabold">Jam toko</dt>
+                <dd className="mt-1 text-[var(--on-blue-muted)]">Senin–Minggu, 08.00–17.00 WIB</dd>
               </div>
-
-              <div className="flex items-start gap-3 pt-3 border-t border-neutral-200">
-                <Clock className="w-4 h-4 text-neutral-900 mt-0.5 flex-shrink-0" />
-                <div>
-                  <strong className="block text-neutral-900">Jam Operasional Toko</strong>
-                  <span className="text-neutral-600">Senin – Minggu: 08.00 – 17.00 WIB</span>
-                </div>
+              <div>
+                <dt className="font-extrabold">Kemasan kargo</dt>
+                <dd className="mt-1 text-[var(--on-blue-muted)]">Karung bal berlapis plastik.</dd>
               </div>
-
-              <div className="flex items-start gap-3 pt-3 border-t border-neutral-200">
-                <Package className="w-4 h-4 text-neutral-900 mt-0.5 flex-shrink-0" />
-                <div>
-                  <strong className="block text-neutral-900">Standar Pengemasan</strong>
-                  <span className="text-neutral-600">Packing karung bal berlapis plastik rapat untuk menjaga paket tetap bersih dan aman selama perjalanan kargo.</span>
-                </div>
-              </div>
-            </div>
+            </dl>
           </div>
-
-          {/* Right: Ekspedisi Kargo */}
-          <div className="lg:col-span-7 space-y-6">
-            <div>
-              <h2 className="text-2xl font-bold text-neutral-900 tracking-tight">
-                Ekspedisi Kargo Rekanan
-              </h2>
-              <p className="mt-2 text-sm text-neutral-600">
-                Kami terhubung dengan pool kargo di kawasan Tanah Abang untuk pengiriman skala koli dan bal ke luar kota maupun luar pulau.
-              </p>
-            </div>
-
-            <div className="divide-y divide-neutral-200 border border-neutral-200 rounded-lg bg-neutral-50/50">
-              {cargos.map((c, i) => (
-                <div key={i} className="p-4 flex items-start gap-3 text-xs">
-                  <Truck className="w-4 h-4 text-neutral-700 mt-0.5 flex-shrink-0" />
-                  <div>
-                    <h4 className="font-bold text-neutral-900">{c.name}</h4>
-                    <p className="text-neutral-600 mt-0.5">{c.note}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <p className="text-xs text-neutral-500">
-              * Jika Anda memiliki ekspedisi kargo langganan sendiri di area Tanah Abang, kurir kami dapat mengantarkan paket pesanan Anda ke pool kargo tersebut.
-            </p>
-          </div>
-
         </div>
 
+        <div>
+          <h3 className="group-heading mb-3">Ekspedisi kargo rekanan</h3>
+          <dl className="border-t border-[var(--line)] text-sm">
+            {carriers.map(([name, description]) => (
+              <div key={name} className="grid gap-x-5 gap-y-1 border-b border-[var(--line)] py-3 sm:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
+                <dt className="font-extrabold">{name}</dt>
+                <dd className="leading-relaxed text-[var(--muted)]">{description}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 max-w-[56ch] text-sm leading-relaxed text-[var(--muted)]">
+            Sudah punya ekspedisi langganan? Kami bisa mengantar pesanan ke pool kargo di area Tanah Abang.
+          </p>
+        </div>
       </div>
     </section>
   );
-};
+}

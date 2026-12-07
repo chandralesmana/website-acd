@@ -1,122 +1,69 @@
-'use client';
+import { MessageCircle } from 'lucide-react';
+import { MINIMUM_ORDER } from '@/data/products';
 
-import React from 'react';
-import Image from 'next/image';
-import { MessageSquare, ArrowDown, MapPin, Check } from 'lucide-react';
+const waUrl =
+  'https://wa.me/6281234567890?text=' +
+  encodeURIComponent(
+    'Halo Admin ACD Collection, saya pemilik toko/reseller. Saya ingin mendapatkan katalog dan daftar harga grosir terbaru.'
+  );
 
-export const Hero: React.FC = () => {
-  const waUrl =
-    'https://wa.me/6281234567890?text=' +
-    encodeURIComponent(
-      'Halo Admin ACD Collection, saya pemilik toko/reseller. Saya ingin mendapatkan katalog dan daftar harga grosir terbaru.'
-    );
+const orderFacts = [
+  ['Minimum pesanan', MINIMUM_ORDER + ', boleh campur warna'],
+  ['Label sendiri', 'Bisa pesan produk polos'],
+  ['Pengiriman', 'Kargo ke seluruh Indonesia'],
+  ['Toko', 'Thamrin City dan Tanah Abang'],
+];
 
+export function Hero() {
   return (
-    <section className="relative bg-neutral-100/60 border-b border-neutral-200 overflow-hidden">
-      
-      {/* Desktop Integrated Hero Background */}
-      <div className="hidden lg:block absolute inset-0 -z-0">
-        <Image
-          src="/images/hero-banner.webp"
-          alt="Koleksi Inner Muslim ACD Collection"
-          fill
-          sizes="100vw"
-          quality={95}
-          className="object-cover object-right"
-          priority
-        />
-        {/* Soft gradient fade so text on left is 100% crisp and readable */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-transparent w-3/5" />
-      </div>
-
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          {/* Left Column: B2B Value Proposition */}
-          <div className="lg:col-span-7">
-            {/* Subtle Tag */}
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-neutral-700 bg-white border border-neutral-200 px-3 py-1 rounded shadow-xs mb-5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-              <span>Konveksi & Grosir Tangan Pertama</span>
-            </div>
-
-            {/* Main Headline */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 tracking-tight leading-[1.15]">
-              Supplier Inner Muslim Wanita untuk Toko, Butik, dan Reseller.
-            </h1>
-
-            {/* Subheading */}
-            <p className="mt-5 text-base sm:text-lg text-neutral-600 leading-relaxed max-w-xl">
-              Menyediakan <strong>Manset Baju, Inner Gamis, dan Legging</strong> dengan pilihan bahan <strong>Spandex, Rayon Super, dan PE</strong>. Melayani penjualan partai lusin, kodi, hingga bal-balan langsung dari pusat grosir Thamrin City dan Tanah Abang Jakarta.
-            </p>
-
-            {/* Wholesale Checklist */}
-            <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 border-t border-neutral-200/80 text-xs text-neutral-700 max-w-xl">
-              <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-neutral-900 flex-shrink-0" />
-                <span>Min. order 1 lusin / kodi</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-neutral-900 flex-shrink-0" />
-                <span>Bisa polosan (White-Label)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-neutral-900 flex-shrink-0" />
-                <span>Kirim kargo seluruh Indonesia</span>
-              </div>
-            </div>
-
-            {/* CTAs */}
-            <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-              <a
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-neutral-900 hover:bg-neutral-800 text-white font-medium text-sm px-6 py-3.5 rounded-md transition-colors shadow-sm"
-              >
-                <MessageSquare className="w-4 h-4" />
-                <span>Minta Pricelist via WhatsApp</span>
-              </a>
-
-              <a
-                href="#katalog"
-                className="inline-flex items-center justify-center gap-2 bg-white hover:bg-neutral-50 text-neutral-900 border border-neutral-300 font-medium text-sm px-6 py-3.5 rounded-md transition-colors shadow-xs"
-              >
-                <span>Lihat Produk & Bahan</span>
-                <ArrowDown className="w-3.5 h-3.5 text-neutral-500" />
-              </a>
-            </div>
-
-            {/* Location */}
-            <div className="mt-6 flex items-center gap-2 text-xs text-neutral-500">
-              <MapPin className="w-3.5 h-3.5 text-neutral-400 flex-shrink-0" />
-              <span>Toko fisik: Thamrin City & Pasar Tanah Abang, Jakarta Pusat</span>
-            </div>
+    <section className="site-shell pt-4 sm:pt-6" aria-labelledby="hero-title">
+      <div className="grid lg:min-h-[29rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="hero-content on-blue grid">
+          <p className="mb-4 text-sm font-bold text-[var(--on-blue-muted)]">
+            Konveksi tangan pertama di Jakarta
+          </p>
+          <h1 id="hero-title" className="hero-title display-type">
+            <span className="block">Inner muslim</span> untuk stok toko
+          </h1>
+          <p className="mt-5 max-w-[36ch] leading-relaxed text-[var(--on-blue-muted)]">
+            Grosir manset, inner gamis, dan legging untuk toko, butik, dan reseller.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-2.5">
+            <a href={waUrl} target="_blank" rel="noopener noreferrer" className="action action-gold">
+              <MessageCircle aria-hidden="true" size={18} strokeWidth={1.75} />
+              Minta daftar harga
+            </a>
+            <a href="#katalog" className="action action-outline">Lihat katalog</a>
           </div>
+        </div>
 
-          {/* Mobile Display: Visible on screens below lg */}
-          <div className="lg:hidden mt-4">
-            <div className="relative rounded-xl overflow-hidden border border-neutral-200 bg-white shadow-sm">
-              <div className="relative aspect-[16/9] w-full bg-neutral-100">
-                <Image
-                  src="/images/hero-banner.webp"
-                  alt="Koleksi Inner Muslim ACD Collection"
-                  fill
-                  sizes="100vw"
-                  quality={95}
-                  className="object-cover"
-                  priority
-                />
-              </div>
-              <div className="p-3 bg-white border-t border-neutral-100 flex items-center justify-between text-xs">
-                <span className="font-semibold text-neutral-800">Manset • Legging • Inner Gamis</span>
-                <span className="text-[11px] font-medium text-neutral-500">Pusat Grosir Jakarta</span>
-              </div>
-            </div>
+        <div className="grid grid-rows-[1fr_auto] border border-[var(--line)] lg:border-l-0">
+          <div className="relative aspect-[8/5] overflow-hidden bg-[var(--tint)] sm:aspect-[2/1] lg:aspect-auto">
+            <img
+              src="/images/hero-banner.webp"
+              alt="Manset hitam, legging hitam, dan inner gamis warna krem"
+              width={1024}
+              height={571}
+              fetchPriority="high"
+              className="absolute inset-0 size-full object-cover object-right lg:left-auto lg:w-[116%] lg:max-w-none"
+            />
           </div>
-
+          <ul className="hero-caption">
+            <li>Manset</li>
+            <li>Legging</li>
+            <li>Inner gamis</li>
+          </ul>
         </div>
       </div>
+
+      <dl className="order-facts">
+        {orderFacts.map(([label, value]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
-};
+}
